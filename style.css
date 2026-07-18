@@ -1,217 +1,153 @@
-@import url("style2.css");
 
 
-
-/* --- Global Resets & Beautiful Gradient Background --- */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    min-height: 100vh;
     margin: 0;
-    padding: 40px 20px;
-    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
 }
 
-/* --- Main UI Container Styling --- */
-.container {
-    width: 100%;
-    max-width: 800px;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+.quiz-box, .result-box {
+    background: #fff;
+    width: 95%;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
-/* --- Clean Title Styling --- */
-h1 {
+/* ===== TITLE ===== */
+.app-title {
     text-align: center;
-    color: #1a365d;
-    font-size: 2.5rem;
-    margin-top: 0;
-    margin-bottom: 30px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #673ab7;
+    margin-bottom: 10px;
 }
 
-/* --- Refined Question Card Container --- */
-.question {
-    margin-bottom: 25px;
-    padding: 24px;
-    /* Beautiful subtle dual-tone gradient background */
-    background: linear-gradient(145deg, #ffffff 0%, #f7fafc 100%); 
-    border: 1px solid #edf2f7;
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-    transition: all 0.2s ease;
+/* ===== PROGRESS ===== */
+.progress-container {
+    background: #eee;
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
 }
 
-.question:hover {
-    background: linear-gradient(145deg, #f7fafc 0%, #edf2f7 100%);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    transition: width 0.4s;
 }
 
-.question h3 {
-    margin-top: 0;
-    margin-bottom: 16px;
-    color: #2d3748;
-    font-size: 1.15rem;
-    line-height: 1.5;
-}
-
-/* --- Horizontal Flexbox Options Layout --- */
-.options-container {
+/* ===== PAGINATION ===== */
+.pagination {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 12px;
 }
 
-/* --- Modern Custom Radio Label Selectors --- */
-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    background: #f8fafc;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: #4a5568;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    user-select: none;
-    
-    /* --- CHANGE THESE TWO LINES --- */
-    flex: 0 0 calc(50% - 16px); /* 1. Limits them to 2 per row max */
-    max-width: 320px;           /* 2. Sets a nice standard maximum width */
-    
-    min-width: 160px;
-}
-
-/* Subtle change when hovering option blocks */
-label:hover {
-    background: #edf2f7;
-    border-color: #cbd5e1;
-    color: #1a202c;
-}
-
-/* Stylize label if its interior radio button is checked */
-label:has(input[type="radio"]:checked) {
-    background: #ebf8ff;
-    border-color: #3182ce;
-    color: #2b6cb0;
-}
-
-/* Align native radio inputs accurately */
-label input[type="radio"] {
-    margin: 0;
-    width: 16px;
-    height: 16px;
-    accent-color: #3182ce; /* Sets color matching the theme */
-}
-
-/* --- Quiz Submission & Results Section --- */
-.buttons {
-    text-align: center;
-    margin-top: 35px;
-}
-
-button {
-    padding: 14px 40px;
-    background: #3182ce;
-    color: #fff;
+.page-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
-    transition: all 0.2s ease;
+    font-weight: bold;
+    color: white;
+    background: #bdbdbd;
 }
 
-button:hover {
-    background: #2b6cb0;
-    box-shadow: 0 6px 12px rgba(49, 130, 206, 0.3);
-    transform: translateY(-1px);
-}
+.page-btn.current { background: #2196f3; }
+.page-btn.answered { background: #4caf50; }
 
-button:active {
-    transform: translateY(0);
-}
-
-/* --- Correct and Incorrect Response States --- */
-.correct {
-    background: #f0fdf4 !important;
-    border: 1px solid #bbf7d0 !important;
-    border-left: 6px solid #16a34a !important;
-}
-
-.wrong {
-    background: #fef2f2 !important;
-    border: 1px solid #fecaca !important;
-    border-left: 6px solid #dc2626 !important;
-}
-
-.answer {
-    margin-top: 15px;
-    padding-top: 10px;
-    border-top: 1px dashed #fecaca;
+/* ===== QUESTION ===== */
+.question {
+    font-size: 18px;
     font-weight: 600;
-    color: #dc2626;
-    font-size: 0.95rem;
+    margin-bottom: 15px;
 }
 
-#result {
-    text-align: center;
-    margin-top: 35px;
-    padding: 20px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 12px;
+/* ===== OPTIONS ===== */
+.option {
+    background: #f3f3f3;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
 }
 
-#result h2 {
-    color: #166534;
-    margin: 0 0 5px 0;
-    font-size: 1.5rem;
+.option.selected {
+    background: #2196f3;
+    color: white;
 }
 
-#result h3 {
-    color: #15803d;
-    margin: 0;
-    font-size: 1.2rem;
+/* ===== BUTTONS ===== */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #1976d2;   /* Blue */
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    margin-top: 10px;
 }
 
-/* --- Repositioned Modern Home Button Layout --- */
-.home-btn {
+.btn-submit:hover {
+    background: #0d47a1;
+}
+
+.btn-restart {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #ff9800;   /* Orange */
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.btn-restart:hover {
+    background: #ef6c00;
+}
+
+/* ===== POPUPS ===== */
+.popup {
     position: fixed;
-    top: 20px;
-    left: 20px;
-    display: inline-flex;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    color: #4a5568;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    z-index: 1000;
 }
 
-.home-btn:hover {
-    background: #f8fafc;
-    color: #1a202c;
-    border-color: #cbd5e1;
-    transform: translateY(-1px);
+.popup-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 280px;
+    text-align: center;
+}
+
+/* ===== RESULT ===== */
+.result-box {
+    display: none;
+    cursor: pointer;
+}
+
+.correct { color: green; font-weight: bold; }
+.wrong { color: red; font-weight: bold; }
+
+.tap-note {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
 }
